@@ -2,7 +2,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ['**']
 concurrency:
   group: pr-ci-ci.yml-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
@@ -10,4 +10,4 @@ permissions:
   contents: read
 jobs:
   validate:
-    uses: SatoshiAndKin/yearn-vote-notifications/.github/workflows/ci-reviewed-linux.yml@05e3110abb6d5f5ad9775230782ef31ccdaaf039
+    uses: ./.github/workflows/ci-reviewed-linux.yml
