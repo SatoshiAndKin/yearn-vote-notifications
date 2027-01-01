@@ -10,9 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: pr-ci-security-scan.yml-${{ github.event_name }}-${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && github.event.pull_request.number || github.run_id }}
+  group: pr-ci-security-scan.yml-${{ github.event_name }}-${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && github.event.pull_request.number || (github.event_name == 'push' && github.ref_type == 'branch' && github.run_attempt == '1' && github.ref) || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   scan:
-    uses: SatoshiAndKin/brownie/.github/workflows/security-scan-reviewed-linux.yml@1ccea58cc915b21a4ae0019e1a877efb0ed2740c
+    uses: SatoshiAndKin/brownie/.github/workflows/security-scan-reviewed-linux.yml@717acf896539a57d0262aaa0671f97b0159a7db0
