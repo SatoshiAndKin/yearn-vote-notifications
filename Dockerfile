@@ -19,5 +19,7 @@ FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d
 COPY --from=build /etc/ssl/certs/ /etc/ssl/certs/
 COPY --from=build /app/target/release/yearn-vote-notifications /usr/local/bin/yearn-vote-notifications
 USER 10001:10001
+# Check the installed binary without starting a poll.
+HEALTHCHECK --interval=30s --timeout=5s CMD ["/usr/local/bin/yearn-vote-notifications", "--version"]
 ENTRYPOINT ["/usr/local/bin/yearn-vote-notifications"]
 CMD ["poll-once"]

@@ -10,12 +10,12 @@ base64 = "=0.23.1"
 chrono = { version = "=0.4.45", default-features = false, features = ["clock", "serde"] }
 clap = { version = "=4.6.9", features = ["derive", "env"] }
 eyre = "=0.6.14"
-reqwest = { version = "=0.13.5", default-features = false, features = ["rustls"] }
+reqwest = { version = "=0.13.6", default-features = false, features = ["rustls"] }
 rusqlite = { version = "=0.43.0", features = ["bundled"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 sentry = { version = "=0.49.6", default-features = false, features = ["reqwest", "rustls", "tracing"] }
 sha2 = "=0.11.1"
-sonic-rs = "=0.5.11"
+sonic-rs = "=0.5.12"
 thiserror = "=2.0.21"
 tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "time", "fs", "sync"] }
 tracing = { version = "=0.1.44", default-features = false, features = ["std"] }
@@ -27,3 +27,6 @@ tempfile = "=3.27.0"
 
 [lints.rust]
 unsafe_code = "forbid"
+
+[patch.crates-io]
+reqwest = { git = "https://github.com/SatoshiAndKin/reqwest.git", rev = "eb95d20c7008897ee91f705b76f5700b2a34fd2a" }
